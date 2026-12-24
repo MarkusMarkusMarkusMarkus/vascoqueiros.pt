@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
 <style>
   :root{
     --paper:#f3f5fa;
@@ -16,7 +17,10 @@
     --rule:#dce1ec;
     --roxo:#7a5fc7;
     --roxo-bg:#ece7f8;
+    color-scheme:light;
   }
+  [data-theme="dark"]{--paper:#000;--ink:#fff;--muted:#999;--rule:#333;color-scheme:dark}
+  [data-theme="dark"] .fig [fill="#1b1d24"]{fill:#fff}
   *{margin:0;padding:0;box-sizing:border-box}
   body{
     background:var(--paper);
@@ -27,11 +31,6 @@
   }
   .page{max-width:620px;margin:0 auto;padding:4.5rem 1.25rem 6rem}
   header h1{font-weight:500;font-size:2rem;letter-spacing:.01em;line-height:1.5}
-  header .tagline{
-    font-style:italic;color:var(--muted);
-    margin-top:0.8rem;font-size:20px;line-height:1.5;
-    padding-bottom:1.3rem;border-bottom:1px solid var(--rule);
-  }
 
   a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s}
   a:hover{border-color:var(--ink)}
@@ -61,7 +60,7 @@
   .corpo .fn{font-size:16px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;margin-top:2.2em}
 
   /* colapsado: mostra so o lead */
-  .post:not(.aberto) .corpo > *:not(.lead){display:none}
+  .post:not(.aberto) .corpo > *:not(.lead){display:none !important}
   .en{display:none}
   .post.mostra-en .pt{display:none}
   .post.mostra-en .en{display:block}
@@ -73,25 +72,60 @@
   }
   .mais:hover{color:var(--ink)}
 
+
+  .bar { display: flex; align-items: center; gap: .9rem; font-family: 'JetBrains Mono', monospace; font-size: .75rem; white-space: nowrap; }
+  .bar a { color: var(--muted); text-decoration: none; border: 0; border-bottom: 1px solid transparent; padding: .1rem 0; }
+  .bar a:hover { color: var(--ink); }
+  .bar a[aria-current] { color: var(--ink); border-color: var(--ink); }
+  .bar button { width: 2.4rem; height: 2.4rem; margin-right: -.6rem; display: grid; place-items: center; color: var(--ink); background: none; border: 0; cursor: pointer; }
+  .bar svg { width: 1.1rem; height: 1.1rem; }
+  .bar .sun, [data-theme="dark"] .bar .moon { display: none; }
+  [data-theme="dark"] .bar .sun { display: block; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+  .tabs{display:flex;gap:1.4rem;margin-top:.8rem;border-bottom:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:.78rem}
+  .tabs a{color:var(--muted);border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.55rem 0}
+  .tabs a:hover{color:var(--ink)}
+  body[data-sec="politica"] .tabs [data-t="politica"],
+  body[data-sec="opiniao"] .tabs [data-t="opiniao"]{color:var(--ink);border-color:var(--roxo)}
+  body[data-sec="politica"] .post:not([data-s="politica"]),
+  body[data-sec="opiniao"] .post:not([data-s="opiniao"]){display:none}
+  .ia{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);background:none;border:1px solid var(--muted);border-radius:99px;padding:.45rem .85rem;margin:0 0 16px;cursor:pointer}
+  .ia:hover{border-color:var(--ink)}
+
   @media (max-width:480px){
     .page{padding:3.5rem 1.25rem 5rem}
     .post h2{font-size:22px}
   }
 </style>
 </head>
-<body>
+<body data-sec="politica">
 <div class="page">
 
   <header>
-    <h1>vasco queiros</h1>
-    <p class="tagline">Política, maioritariamente</p>
+    <div class="top">
+      <h1>vasco queiros</h1>
+      <div class="bar">
+        <a href="https://vascoqueiros.com/">.com</a>
+        <a href="https://vascoqueiros.pt/" aria-current="page">.pt</a>
+        <button type="button" id="theme" aria-label="Preto / branco" title="Preto / branco">
+          <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="#politica" data-t="politica" onclick="secao(event,'politica')">Política</a>
+      <a href="#opiniao" data-t="opiniao" onclick="secao(event,'opiniao')">Opinião</a>
+    </nav>
   </header>
 
   <ul class="feed">
 
     <!-- MODELO DE ENTRADA — copiar, colar no topo, preencher.
+         data-s = separador: politica ou opiniao.
          O primeiro <p> do corpo leva class="lead" (e o que aparece fechado).
-    <li class="post" id="id-do-artigo">
+    <li class="post" data-s="politica" id="id-do-artigo">
       <span class="data">08 set 2026</span>
       <h2><a href="#/id-do-artigo" onclick="tg(event,'id-do-artigo')">Título</a></h2>
       <div class="corpo pt">
@@ -103,7 +137,7 @@
     -->
 
     <!-- ================= O SENHOR ESCRITOR ================= -->
-    <li class="post" id="senhor-escritor">
+    <li class="post" data-s="opiniao" id="senhor-escritor">
       <span class="data">jul 2026</span>
       <h2><a href="#/senhor-escritor" onclick="tg(event,'senhor-escritor')">O Senhor Escritor</a></h2>
       <div class="corpo pt">
@@ -130,7 +164,7 @@
     </li>
 
     <!-- ================= COMUNICAÇÃO DE MASSA ================= -->
-    <li class="post" id="comunicacao-de-massa">
+    <li class="post" data-s="politica" id="comunicacao-de-massa">
       <span class="data">06 jul 2025</span>
       <h2><a href="#/comunicacao-de-massa" onclick="tg(event,'comunicacao-de-massa')">Comunicação de Massa</a></h2>
       <p class="orig"><a href="#" onclick="verEN(event,'comunicacao-de-massa')">Originalmente em Inglês</a></p>
@@ -162,7 +196,7 @@
     </li>
 
     <!-- ================= A MAGIA DAS MAIORIAS ================= -->
-    <li class="post" id="magia-das-maiorias">
+    <li class="post" data-s="politica" id="magia-das-maiorias">
       <span class="data">05 jul 2025</span>
       <h2><a href="#/magia-das-maiorias" onclick="tg(event,'magia-das-maiorias')">A Magia das Maiorias</a></h2>
       <p class="orig"><a href="#" onclick="verEN(event,'magia-das-maiorias')">Originalmente em Inglês</a></p>
@@ -192,7 +226,7 @@
     </li>
 
     <!-- ================= NECESSARIAMENTE ================= -->
-    <li class="post" id="necessariamente">
+    <li class="post" data-s="politica" id="necessariamente">
       <span class="data">17 dez 2024</span>
       <h2><a href="#/necessariamente" onclick="tg(event,'necessariamente')">Portugal vai ficar pior. Necessariamente.</a></h2>
       <div class="corpo pt">
@@ -211,10 +245,11 @@
     </li>
 
     <!-- ================= PARA QUEM É PORTUGAL? ================= -->
-    <li class="post" id="para-quem-e-portugal">
+    <li class="post" data-s="opiniao" id="para-quem-e-portugal">
       <span class="data">23 fev 2024</span>
-      <h2><a href="#/para-quem-e-portugal" onclick="tg(event,'para-quem-e-portugal')">Para Quem É Portugal?</a></h2>
+      <h2><a href="#/para-quem-e-portugal" onclick="tg(event,'para-quem-e-portugal')">Who Is Portugal For?</a></h2>
       <p class="orig"><a href="https://www.palladiummag.com/2024/02/23/who-is-portugal-for/" target="_blank" rel="noopener">Originalmente em Inglês</a></p>
+      <button type="button" class="ia" onclick="traduzir(this)">✦ traduzir com AI para inglês</button>
       <div class="corpo pt">
         <p class="lead">Quando Portugal celebrar, no próximo ano, os seus cinquenta anos de democracia, o evento principal terá provavelmente lugar na praça principal da capital, vulgarmente conhecida como Terreiro do Paço, uma das maiores da Europa e antiga sede do poder real. De um lado, a praça debruça-se sobre o Tejo. Do outro, o antigo Rei D. Carlos I e o seu herdeiro, o príncipe D. Luís Filipe, foram assassinados em 1908.</p>
         <p>Dois assassinos — um à distância, com uma espingarda, e um segundo que saltou para a carruagem real — puseram efectivamente fim à monarquia portuguesa de 770 anos, enquanto a Rainha, com aproximadamente a mesma eficácia com que a monarquia se defendeu do republicanismo, ripostou contra o assassino com a única arma ao seu alcance: um ramo de flores. Uma placa comemorativa ao lado da praça celebra o evento ou, melhor, celebra o Rei e o seu filho terem «dado a vida pela sua Pátria». Se agora olhassem lá de cima para a sua pátria, cerca de um século depois, o que veriam?</p>
@@ -255,6 +290,47 @@
         <p>Não tendo alcançado nem um nem outro, e tendo esgotado as soluções políticas convencionais, talvez seja tempo de admitirmos a nós próprios que não há nada de ordeiro nem de progressista na actual economia política, por muito bem que a constituição e a sua volumosa lista de direitos se leiam no papel. A busca deve começar por pensamento mais radical, que não seja apenas reconfigurar quem é extraído e quem extrai para tentar encontrar uma maioria de votos. Talvez um povo assolado por estes problemas deva considerar economias políticas alternativas que já mostraram promessa, sejam Estados de partido único como <a href="https://www.palladiummag.com/2020/08/13/the-true-story-of-lee-kuan-yews-singapore/" target="_blank" rel="noopener">Singapura</a> e o Japão, seja a monarquia de facto do <a href="https://www.palladiummag.com/2019/05/09/what-botswana-can-teach-us-about-political-stability/" target="_blank" rel="noopener">Botswana</a>.</p>
         <p>A funcionalidade da democracia pode ter sido um artefacto estranho da imensa expansão demográfica dos séculos XIX e XX, em que cada vez mais jovens se combinaram com saltos tecnológicos rápidos em muitos campos diferentes entre 1870 e 1970. Claro, num novo sistema, podíamos manter os adereços da democracia, mas o primeiro passo para a recuperação é reconhecer que, na Europa pelo menos, a economia política em que os cidadãos alcançam a representação dos seus interesses através do voto morreu há muito. Viva o Rei.</p>
       </div>
+      <div class="corpo en" lang="en">
+        <p class="lead">When Portugal celebrates fifty years of democracy next year, the main event will probably take place in the capital's main square, commonly known as the Terreiro do Paço, one of the largest in Europe and once the seat of royal power. On one side, the square looks out over the Tagus. On the other, the former King Carlos I and his heir, Prince Luís Filipe, were assassinated in 1908.</p>
+        <p>Two assassins — one at a distance, with a rifle, and a second who leapt onto the royal carriage — effectively put an end to Portugal's 770-year-old monarchy, while the Queen, with roughly the same effectiveness with which the monarchy defended itself against republicanism, struck back at the assassin with the only weapon within her reach: a bouquet of flowers. A commemorative plaque beside the square celebrates the event or, rather, celebrates the King and his son having "given their lives for their Fatherland". If they looked down on their fatherland now, about a century later, what would they see?</p>
+        <p>They would surely remember with joy its craggy cliffs, its endless vineyards and its blue coasts. And, with a bittersweet feeling, they would admire the thirty-metre Triumphal Arch that dominates the square where they were killed — an arch that celebrates the former Portuguese Empire and the discovery of new peoples and cultures, topped by three colossal statues representing Glory crowning Genius on one side and Valour on the other.</p>
+        <p>Disheartened, they would also see a society where neither Genius nor Valour is as prized as it once was and where, in 2020, at least half of a population of ten million <a href="https://observador.pt/especiais/eleicoes-e-reformas-num-pais-onde-o-grupo-dependente-do-estado-e-largamente-maioritario/" target="_blank" rel="noopener">depends on the State in some way</a> — 35% are retired, 10% are civil servants, and another 5% receive unemployment benefit or welfare. They would see a country with less youth than the one they knew; they would see what is, in fact, the second oldest country in Europe after Italy, with 23% of the population over 65. And they would also see that, like so many other democratic and less democratic countries, Portugal is in an election, and that this election will, once again, pit the country's ageing population against its young.</p>
+        <p>So-called "seniors" are reliable voters, the young are not, and this perverse incentive ensures that seniors effectively vote to extract rent for themselves from the young, through the State. This is <a href="https://www.pedro-magalhaes.org/bases-sociais-do-voto-nas-legislativas-de-2022/" target="_blank" rel="noopener">reflected in voting intentions</a>: people over 54 are disproportionately likely to vote for the Socialist Party, while those under 25 are disproportionately unlikely to do so.</p>
+        <p>If anything, this measured effect understates the underlying reality, since the young vote more with their feet than with their ballots. They are a large share of those who abstain and a large share of those who leave the country for other EU member states and beyond. <a href="https://observatorioemigracao.pt/np4/9606.html" target="_blank" rel="noopener">One in three</a> Portuguese between the ages of 15 and 39 has left the country. The most educated and accomplished are, of course, the first to leave in search of opportunities elsewhere. This grim story, in its broad strokes, is not unique to Portugal, nor even to southern Europe, but it sounds increasingly familiar in ageing societies from Germany to Japan, if not the United States itself.</p>
+        <h3>A Nursing Home Divided</h3>
+        <p>Few people outside Portugal will be familiar with the last decade of Portuguese electoral politics. But they may be surprised by how familiar the characters, the plot twists and the season finales sound. In 2022, the Socialist Party won an absolute majority with 41% of the vote and was due to govern until 2026. But the government of prime minister António Costa fell at the end of last year, when prosecutors searched his office, named his chief of staff, Vítor Escária, and his infrastructure minister, João Galamba, as formal suspects, and finally published a <a href="https://www.ministeriopublico.pt/sites/default/files/documentos/pdf/inquerito_dciap.pdf" target="_blank" rel="noopener">note</a> on their website informing social media that the prime minister himself — the PM, for the Americans — was under investigation.</p>
+        <p>This abrupt end of the government recalls the last time the Socialist Party was in power: in 2009 the same party won elections and none were scheduled until 2013. However, in 2011, a deadlocked parliament, caused by the entire opposition uniting to vote against the austerity measures proposed by the government to halt the financial crisis the country was entering — the <a href="https://www.economist.com/europe/2010/05/18/the-piigs-that-wont-fly" target="_blank" rel="noopener">same one</a> that earned the country its own letter in the infamous acronym PIIGS — guaranteed early elections. The Socialist Party lost, and the then PM José Sócrates — mentor of the later PM António Costa — resigned. José Sócrates himself was detained on suspicion of corruption and money laundering in 2014.</p>
+        <p>The way Costa's government ended was unusual, but so was the way it began. Portugal had a long-standing tacit agreement that the party with the most votes would lead the government, even without an absolute majority. António Costa broke this agreement in 2015 by signing a parliamentary support deal with the Left Bloc, the left-wing populist party, and with the Portuguese Communist Party (PCP), which guaranteed that they would vote to sustain his minority government. But times changed, as the deals degraded the image of both the Left Bloc and the PCP among their voters. To win the 2022 elections, the Socialist Party needed another tactic: the spectre of the far right.</p>
+        <p>Chega is a right-wing populist party that entered parliament in 2019 at the hand of its leader and former television football pundit, André Ventura. In 2022, Chega was polling high enough to be the third largest of the nine parties in parliament. The Socialist Party reoriented its brand to be the only party capable of stopping its rise. The reasoning was that the country's second largest party — the Social Democratic Party — reliably made pre-election deals with what was then the only party to its right — CDS, the Christian democratic party — and so could not be trusted to stop the new push coming from the right.</p>
+        <p>Ironically, it was precisely the Social Democratic Party reliably making deals with the Christian democratic party that allowed the rise of André Ventura's Chega. Taking the right-wing vote for granted, the Social Democratic Party began to call itself a party of the "centre". This repositioning alienated former voters and allowed Chega to emerge to contest the right-wing vote.</p>
+        <p>The Social Democratic Party faced a dilemma: it could stay positioned in the centre and risk attracting no one, or move to the right to try to reclaim its votes. It did the latter in the Azores, where it met with Ventura's party and struck a deal to share power. The Azores are one of Portugal's two autonomous archipelagos in the North Atlantic, with their own government. As a consequence, the archipelagos' parties are somewhat independent. Despite this independence, the deal played directly into the Socialist Party's hands.</p>
+        <p>Much of the political commentary in the media since then has revolved around whether the Social Democratic Party would draw a "red line" and commit to refusing to share power with Chega on the mainland, should those seats be needed to reach a majority in parliament. A prospect that looks increasingly likely, as Chega rose to third place with 7% of the vote in 2022 and has polled as high as 20% for the coming March elections.</p>
+        <p>The Socialist Party's pivot was more successful because it already had a firm position as the party of benefits for the ever-growing national plurality of pensioners and State dependants. When Portugal went bankrupt in 2011, under José Sócrates, it was the Socialist Party that, in response, originally requested an economic reform programme and a bailout from the International Monetary Fund and the European Central Bank, but the execution of those agreed reforms fell to the Social Democratic Party. As a result, many people felt significant economic pain under the Social Democratic Party's government, which left a hard-to-fight national understanding that the Social Democratic Party is the one that cuts pensions and the Socialist Party the one that restores them.</p>
+        <p>So, while the country struggles with an ageing population, brain drain and youth flight, it also suffers from the impossibility of voting through structural reforms. On top of this, it suffers from a byzantine legal system, where there is no precedent and the interpretation of the law depends on academics scattered across the country. Recall that the former socialist PM Sócrates was first detained ten years ago. His trial has not yet begun. A system like this is only navigable by those who already have the wealth to pay for it, or by those for whom special, simplified systems are created.</p>
+        <h3>Give Me Your Retired, Your Landlords, Your Techies Yearning to Feel Free</h3>
+        <p>As the westernmost country in Europe, with a long coastline and more than three hundred days of sunshine a year, Portugal has a natural appeal. These advantages contribute to quality of life and help attract tourists — in fact, a record 30 million of them in 2023, three times Portugal's population. With rapid ageing and worrying emigration, compounded by a broken political economy that blocks both reform and economic growth, the country has leaned on these remaining natural advantages, creating a variety of special exemptions to facilitate not only tourism but long-term residency. However, it is not clear that these have always met their stated goal.</p>
+        <p>One example of these exemptions is the so-called "golden visa". Officially known as a "residence permit for investment activity", it allows one not only to reside in Portugal but to have access to any of the 29 countries in the EU that abolished border controls between themselves through the Schengen Agreement, in exchange for buying real estate or creating jobs. Of the 10,000 visas issued — not counting the visas for investors' family members — 9,998 were for buying real estate. Half of these were issued to Chinese citizens who, after buying real estate and gaining access to Europe, leave and rent the property out on short-term rental platforms such as Airbnb. This led to an inflow of 9 billion euros, about 4% of the country's GDP, which distorted the housing market so severely that Lisbon, the country's capital, is now the <a href="https://housinganywhere.com/rent-index-by-city" target="_blank" rel="noopener">8th most expensive city</a> in the EU, ahead of Berlin.</p>
+        <p>A different regulatory exemption was the "Non-Habitual Resident Tax Regime", or NHR. It guaranteed anyone who had not resided in the country in the previous five years tax exemptions and a flat tax rate for the ten years following their move to Portugal. The stated goal was to attract expatriate professionals qualified in high value-added activities, intellectual talent or industrial know-how, as well as pensioners and other recipients of passive income. In 2019, of the 27,367 beneficiaries, <a href="https://www.publico.pt/2019/02/19/economia/noticia/irs-naoresidentes-so-8-profissao-valor-acrescentado-1862441" target="_blank" rel="noopener">fewer than 10%</a> had high value-added professions, while the remaining 24,630 were expatriate pensioners, most of them French, Italian and Swedish.</p>
+        <p>It is easy to feel drawn to Portugal if you were not born here. The international media have been promoting Portugal and its various exemptions for <a href="https://edition.cnn.com/travel/article/lisbon-coolest-city/index.html" target="_blank" rel="noopener">some years</a>, and so successfully that the main airport has reached capacity: in 2019, Lisbon airport was the <a href="https://news.airwise.com/story/vinci-to-expand-build-lisbon-airport-capacity" target="_blank" rel="noopener">busiest</a> single-runway airport in continental Europe. This year — on the eve of the 50th anniversary of democracy — is also the 55th anniversary of the <a href="https://poligrafo.sapo.pt/fact-check/jornal-com-50-anos-noticiava-que-o-novo-aeroporto-de-lisboa-ficaria-concluido-entre-1978-e-1980" target="_blank" rel="noopener">endless political discussion</a> about where to build the new airport. Perhaps a new airport will be managed by the centenary.</p>
+        <p>Although the political system may be dysfunctional for citizens, and public services confuse citizens and digital nomads alike, Portugal has managed to have a reliable dysfunction, rather than a chaotic one. It is, according to the <a href="https://www.visionofhumanity.org/wp-content/uploads/2023/06/GPI-2023-Web.pdf" target="_blank" rel="noopener">Global Peace Index</a>, the seventh safest country in the world. Low labour costs — a minimum wage of 800 dollars and a GDP per capita of 36,000 dollars adjusted for purchasing power parity, about half that of the US — should stay low as record numbers of immigrants are imported.</p>
+        <h3>The World's Population as Temporarily Undocumented Portuguese</h3>
+        <p>More than 10% of the population is now made up of immigrants, not counting those who have gained citizenship. Legal immigrants come mostly from Brazil and other former Portuguese colonies. Ukrainian number plates are now a frequent sight on Lisbon's roads: as the westernmost country in Europe, it is the farthest one can drive from Russia, after all. Finally, there are many Pakistani immigrants, many of them from human trafficking networks. These tend to work in agriculture in the Alentejo — an old and depopulated area, with the young moving to the big cities.</p>
+        <p>These new migrants, with their unique customs and large numbers, make for the upside-down experience of there now being viral videos in which the old immigrants — Brazilians — <a href="https://www.reddit.com/r/portugueses/comments/15oqmx3/at%C3%A9_brasileiros_se_queixam_do_ass%C3%A9dio_sexual/" target="_blank" rel="noopener">complain</a> about the new immigrants. Two factors contributed to this increase in immigration. First, in 2017, the Left Bloc proposed a change to the legislation under which it was no longer necessary to show means of subsistence to obtain a residence permit in Portugal. A work contract was enough.</p>
+        <p>The Immigration and Borders Service (SEF) was against it, but the change was approved in Parliament. As SEF had predicted, this started a flourishing business in fake contracts and overwhelmed the immigration services. Ostensibly in response to this volume of fraud, from 2019 the policy changed: anyone who had paid social security for twelve months automatically received a visa, whether or not they had entered the country legally. In 2022, the service, mandated by the government, began issuing "job-seeking" visas and did away with quotas.</p>
+        <p>Then, in 2023, SEF was dissolved, ostensibly in response to an extremely uncharacteristic display of violence in which, in March 2020, two inspectors <a href="https://www.jn.pt/justica/sef-cronologia-de-um-caso-de-tortura-e-morte-13121856.html/" target="_blank" rel="noopener">beat a Ukrainian man to death</a> at Lisbon airport.</p>
+        <p>No protest followed this man's unjust death on Portuguese soil. Which makes an illustrative contrast with when, three months later, the Black Lives Matter protests of June 2020 brought together, in Lisbon alone, more than <a href="https://www.youtube.com/watch?v=BUwkbi9jskw" target="_blank" rel="noopener">5,000 people</a>, denouncing the death of an African-American man 6,000 kilometres away, on New World soil. These protests were <a href="https://www.theportugalnews.com/news/protestors-in-portugal-join-black-lives-matter-marches/54452" target="_blank" rel="noopener">organised by</a> an organisation called SOS Racismo. And, although no energy was spent on protests — there was no global interest in Ukraine at the time — the service was dissolved by António Costa's government.</p>
+        <p>After the dissolution, its powers were divided among seven different agencies. Today, one agency is responsible for controlling the air border, another for the sea and land borders. One is responsible for a migrant's entry into Portugal, and a different one for issuing the residence permit. While SEF was being dissolved, the government decided it was a good time to sign an agreement with countries of the Community of Portuguese Language Countries (CPLP), a political association of former Portuguese colonies — and, for some reason, Equatorial Guinea — under which any national of these countries who was in Portugal illegally could simply go to a website and automatically obtain a residence permit.</p>
+        <p>Although the ostensible goal was to regularise the many illegal immigrants in Portugal, the fact is that anyone could access the website from anywhere, obtaining a residence permit. And, even if it was obtained fraudulently, different agencies now process entry and expulsion. Effectively, the government gave residence permits to whoever wanted them, in a Portuguese-speaking universe of 287 million people, about thirty times the population of Portugal. The move was so brazen that the EU <a href="https://ec.europa.eu/commission/presscorner/detail/en/inf_23_4367" target="_blank" rel="noopener">opened</a> an infringement procedure against Portugal, threatening its Schengen status.</p>
+        <h3>The Political Economy of Vote Dilution</h3>
+        <p>It is tempting to think of Portugal as a small, poor country beset by unique problems. But Portugal is quite typical of the periphery of the New Europe that is being born. As economic growth approaches zero, and fertility sinks to new lows, the remaining young workers are taxed to pay the pensions of an ever-growing population of pensioners. This leads young workers to leave the peripheral countries of the EU, such as Portugal, Greece or Croatia — or Ukraine — for the economic core of Europe. This worsening labour shortage demands immigration.</p>
+        <p>Economically productive immigrants provide more income tax, which the political economy efficiently redistributes from the few who work to the many who are retired or employed by the State. Absentee Chinese landlords or American crypto-millionaires bring similar benefits, while being politically inert and, though rich, voteless. In seeking an exit from China and the United States, they bought into a system where they have even less of a voice.</p>
+        <p>Immigrants who are not economically productive provide additional voters. When rising populist parties try to split the difference, and advocate keeping social services for the retired but reducing them for those who are on welfare or are civil servants, they are playing the same game that is already being played, but with one hand tied behind their back.</p>
+        <p>Moreover, since populists have no principled way of arguing against the ideological premises of this extractive political economy that pretends to be technocratic governance — or, in the English-speaking context, that pretends to be economic rationality — they serve as bogeymen and scapegoats. If they govern, the immediate short-term effect is pain, ensuring that no electoral victory translates into bureaucratic power.</p>
+        <p>The political economy of votes for legitimacy, salaried bureaucracy and activism for power, ultimately sustained by the economic and military power of the United States and, to an ever lesser degree, by the economic power of Germany, means that few aspiring republics that would empower their citizens, such as <a href="https://www.palladiummag.com/2019/05/06/the-new-authoritarian-hungary-that-isnt/" target="_blank" rel="noopener">Hungary</a>, <a href="https://brief.bismarckanalysis.com/p/how-poland-became-a-middle-class" target="_blank" rel="noopener">Poland</a> or <a href="https://www.reuters.com/world/europe/italys-meloni-talks-tough-migrants-while-opening-up-foreign-workers-2023-12-06/" target="_blank" rel="noopener">Italy</a>, will escape this New Europe. When the monarchy was abolished, republicanism was supposed to give Portugal the same progress and order that were inscribed on the flag of Brazil when it, twenty years earlier, became a republic.</p>
+        <p>Having achieved neither, and having exhausted conventional political solutions, perhaps it is time we admitted to ourselves that there is nothing orderly or progressive in the current political economy, however well the constitution and its voluminous list of rights read on paper. The search must begin with more radical thinking, which is not merely reconfiguring who is extracted from and who extracts to try to find a majority of votes. Perhaps a people beset by these problems should consider alternative political economies that have already shown promise, be they one-party States such as <a href="https://www.palladiummag.com/2020/08/13/the-true-story-of-lee-kuan-yews-singapore/" target="_blank" rel="noopener">Singapore</a> and Japan, or the de facto monarchy of <a href="https://www.palladiummag.com/2019/05/09/what-botswana-can-teach-us-about-political-stability/" target="_blank" rel="noopener">Botswana</a>.</p>
+        <p>The functionality of democracy may have been a strange artefact of the immense demographic expansion of the 19th and 20th centuries, in which ever more young people combined with rapid technological leaps in many different fields between 1870 and 1970. Of course, in a new system, we could keep the props of democracy, but the first step to recovery is recognising that, in Europe at least, the political economy in which citizens achieve the representation of their interests through the vote died long ago. Long live the King.</p>
+        <p class="fn">Translated from the Portuguese by AI. The original was published in English by <a href="https://www.palladiummag.com/2024/02/23/who-is-portugal-for/" target="_blank" rel="noopener">Palladium</a>.</p>
+      </div>
       <a class="mais" onclick="tg(event,'para-quem-e-portugal')">ler mais ↓</a>
     </li>
 
@@ -263,7 +339,16 @@
 </div>
 
 <script>
-
+function secao(e, s){
+  if(e) e.preventDefault();
+  document.body.dataset.sec = s;
+  if(e) history.replaceState(null,'','#'+s);
+}
+function traduzir(b){
+  const li = b.closest('.post');
+  const en = li.classList.toggle('mostra-en');
+  b.textContent = en ? '← voltar ao português' : '✦ traduzir com AI para inglês';
+}
 function tg(e, id){
   if(e) e.preventDefault();
   const li = document.getElementById(id);
@@ -275,6 +360,7 @@ function tg(e, id){
 function saltar(e, id){
   if(e) e.preventDefault();
   const li = document.getElementById(id);
+  secao(null, li.dataset.s);
   if(!li.classList.contains('aberto')){
     li.classList.add('aberto');
     li.querySelector('.mais').textContent = 'fechar ↑';
@@ -293,14 +379,22 @@ function verEN(e, id){
   history.replaceState(null,'','#/'+id);
 }
 const h = location.hash;
+if(h === '#opiniao' || h === '#politica') secao(null, h.slice(1));
 if(h.startsWith('#/')){
   const li = document.getElementById(h.slice(2));
   if(li){
+    secao(null, li.dataset.s);
     li.classList.add('aberto');
     li.querySelector('.mais').textContent = 'fechar ↑';
     setTimeout(()=>li.scrollIntoView({block:'start'}), 50);
   }
 }
+
+document.getElementById('theme').addEventListener('click', () => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+  try { localStorage.theme = dark ? 'dark' : 'light'; } catch (e) {}
+});
 </script>
 </body>
 </html>
