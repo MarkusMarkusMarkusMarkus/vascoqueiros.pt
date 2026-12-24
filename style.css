@@ -1,0 +1,80 @@
+/* ---------- cores ---------- */
+:root{
+  --fundo:#fff;      /* página inicial */
+  --mesa:#f1f1f0;    /* à volta da folha */
+  --folha:#fff;
+  --sombra:0 1px 3px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);
+  --ink:#1b1b1b;
+  --muted:#707070;
+  --rule:#dedede;
+  --roxo:#7a5fc7;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --fundo:#000;--mesa:#000;--folha:#161616;--sombra:0 0 0 1px #2b2b2b;
+  --ink:#fff;--muted:#a0a0a0;--rule:#383838;color-scheme:dark;
+}
+[data-theme="dark"] .fig [fill="#1b1d24"]{fill:#fff}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{color:var(--ink);font:19px/1.55 'EB Garamond',serif}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s}
+a:hover{border-color:var(--ink)}
+
+#theme{position:absolute;top:.6rem;right:.6rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;color:var(--ink);background:none;border:0;cursor:pointer}
+#theme svg{width:1.1rem;height:1.1rem}
+#theme .sun,[data-theme="dark"] #theme .moon{display:none}
+[data-theme="dark"] #theme .sun{display:block}
+
+/* ---------- página inicial ---------- */
+.inicio{background:var(--fundo)}
+.page{max-width:620px;margin:0 auto;padding:4.5rem 1.25rem 6rem}
+.page h1{font-weight:500;font-size:2rem;letter-spacing:.01em;line-height:1.5}
+.tagline{font-style:italic;color:var(--muted);margin-top:.8rem;font-size:20px;line-height:1.5}
+.tabs{display:flex;gap:1.4rem;margin-top:.8rem;border-bottom:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:.78rem}
+.tabs a{color:var(--muted);border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.55rem 0}
+.tabs a:hover{color:var(--ink)}
+[data-sec="politica"] [data-t="politica"],[data-sec="opiniao"] [data-t="opiniao"]{color:var(--ink);border-color:var(--roxo)}
+[data-sec="politica"] .titulos [data-s="opiniao"],[data-sec="opiniao"] .titulos [data-s="politica"]{display:none}
+
+.titulos{list-style:none;margin-top:1.1rem}
+.titulos li{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem}
+.titulos a{flex:1;border:0;font-size:22px;line-height:1.3;padding:.45rem 0}
+.titulos a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.data{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* ---------- texto: folha tipo documento ---------- */
+.doc{background:var(--mesa);padding-bottom:4rem}
+.barra{position:relative;height:3.8rem;display:flex;align-items:center;padding:0 1.25rem}
+.barra a{border:0;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;padding:.8rem 0}
+.barra a:hover{color:var(--ink)}
+.folha{max-width:816px;min-height:1056px;margin:0 auto;padding:96px;background:var(--folha);box-shadow:var(--sombra)}
+.folha h1{font-weight:500;font-size:36px;line-height:1.2;text-align:center;text-wrap:balance}
+.autor{text-align:center;color:var(--muted);font-size:17px;margin-top:1rem}
+.orig{text-align:center;font-style:italic;color:var(--muted);font-size:17px;margin-top:.4rem}
+.orig a{color:inherit}
+.ia{display:block;margin:1.2rem auto 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);background:none;border:1px solid var(--muted);border-radius:99px;padding:.45rem .85rem;cursor:pointer}
+.ia:hover{border-color:var(--ink)}
+
+.en,.mostra-en .pt{display:none}
+.mostra-en .en{display:revert}
+
+.corpo{margin-top:2.8rem}
+.corpo p{margin:0 0 1.1em}
+.corpo p:last-child{margin-bottom:0}
+.corpo blockquote{margin:1.4em 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--muted);font-style:italic}
+.corpo h3{font-weight:500;font-size:23px;line-height:1.3;margin:1.7em 0 .7em}
+.corpo svg text{font-family:'EB Garamond',serif}
+.corpo .fn{font-size:16px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;margin-top:2.2em}
+
+@media (max-width:860px){
+  .doc{background:var(--folha);padding-bottom:0}
+  .folha{box-shadow:none;min-height:0;max-width:680px;padding:1.2rem 1.25rem 5rem}
+  .folha h1{font-size:30px}
+}
+@media (max-width:480px){.page{padding:3.5rem 1.25rem 5rem}}
+@media print{
+  .barra,.ia{display:none}
+  .doc{background:none}
+  .folha{box-shadow:none;padding:0;max-width:none}
+}
