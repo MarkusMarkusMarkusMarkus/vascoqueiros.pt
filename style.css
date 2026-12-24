@@ -64,8 +64,9 @@ footer a:hover{color:var(--ink)}
 .corpo .fn{font-size:14px;border-top:1px solid var(--rule);padding-top:1rem;margin-top:2.6rem}
 
 @media (max-width:760px){
-  .cabeca{padding:3.6rem 0 1.8rem}
-  .tagline{font-size:10px;gap:.7rem;margin-top:.8rem;letter-spacing:.2em}
+  .cabeca{padding:4.4rem 0 2.1rem}
+  .logo{font-size:min(calc((100vw - 40px)/7.6),72px)}  /* o nome ocupa a largura toda */
+  .tagline{font-size:clamp(9.5px,3.1vw,18px);gap:.8rem;margin-top:.9rem;letter-spacing:.2em}
   .tagline span{margin-right:-.2em}
   .tabs{gap:2rem;padding:.8rem 0}
   .titulos{margin-top:1.8rem}
@@ -73,5 +74,9 @@ footer a:hover{color:var(--ink)}
   .doc .folha{margin-top:1.6rem}
   .doc .folha h1{font-size:42px}
   .corpo{margin:2.4rem 0 0}
+}
+@media (max-width:600px){
+  footer{position:absolute;top:8px;bottom:auto;right:48px}
+  footer a{line-height:44px}
 }
 @media print{header,footer,.ia{display:none}}
