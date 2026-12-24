@@ -13,7 +13,7 @@ if (document.body.classList.contains('inicio')) {
       const id = CSS.escape(h.slice(2));
       const a = document.querySelector(`.titulos a[href="/${id}/"], .titulos [data-id="${id}"] a`);
       if (a) location.replace(a.href);
-    } else if (h === '#politica' || h === '#opiniao') {
+    } else if (['#politica', '#opiniao', '#ingles'].includes(h)) {
       document.body.dataset.sec = h.slice(1);
     }
   };
