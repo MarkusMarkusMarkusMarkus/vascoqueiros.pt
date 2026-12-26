@@ -5,23 +5,15 @@ document.getElementById('theme').addEventListener('click', () => {
   try { localStorage.theme = dark ? 'dark' : 'light'; } catch (e) {}
 });
 
-// página inicial: separadores, e links antigos (/#/nome-do-texto)
+// página inicial: links antigos (/#/nome-do-texto)
 if (document.body.classList.contains('inicio')) {
   const abrir = () => {
     const h = location.hash;
-    if (h.startsWith('#/')) {
-      const id = CSS.escape(h.slice(2));
-      const a = document.querySelector(`.titulos a[href="/${id}/"], .titulos [data-id="${id}"] a`);
-      if (a) location.replace(a.href);
-    } else if (['#politica', '#opiniao', '#ingles'].includes(h)) {
-      document.body.dataset.sec = h.slice(1);
-    }
+    if (!h.startsWith('#/')) return;
+    const id = CSS.escape(h.slice(2));
+    const a = document.querySelector(`.titulos a[href="/${id}/"], .titulos [data-id="${id}"] a`);
+    if (a) location.replace(a.href);
   };
-  document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    history.replaceState(null, '', a.hash);
-    abrir();
-  }));
   addEventListener('hashchange', abrir);
   abrir();
 }
